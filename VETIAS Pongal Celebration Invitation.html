@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Stack — Build a Simple Web Page | VETIAS Pongal Celebration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            terracotta: '#9E3B24',
+            marigold: '#E87A1E',
+            turmeric: '#D4A017',
+            sugarcane: '#3F6212',
+            parchment: '#FFF8EB',
+            deepwood: '#2B1A12',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .kolam-bg {
+      background-image: radial-gradient(rgba(158, 59, 36, 0.11) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-parchment text-deepwood kolam-bg min-h-screen flex flex-col">
+
+  <!-- Lab Assignment Banner -->
+  <div class="bg-deepwood text-parchment/90 text-xs sm:text-sm py-2 px-4 border-b border-marigold/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-marigold"></span>
+        <span class="font-semibold tracking-wide uppercase text-marigold">Full Stack</span>
+        <span class="text-parchment/60">|</span>
+        <span>Build a Simple Web Page</span>
+      </div>
+      <span class="text-parchment/75 text-xs">College Event Invitation • VETIAS</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur border-b border-terracotta/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-terracotta text-parchment flex items-center justify-center font-serif font-bold text-lg shadow-sm">VE</span>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-base sm:text-lg text-deepwood">VETIAS</div>
+          <div class="text-[11px] text-terracotta font-medium">Pongal Celebration</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-deepwood/80">
+        <a href="#schedule" class="hover:text-terracotta transition">Schedule</a>
+        <a href="#guests" class="hover:text-terracotta transition">Chief Guests</a>
+        <a href="#cultural" class="hover:text-terracotta transition">Cultural</a>
+        <a href="#games" class="hover:text-terracotta transition">Games</a>
+        <a href="#visit-map" class="hover:text-terracotta transition">Campus Map</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="downloadHtmlFile()"
+          class="px-3.5 py-2 rounded-xl bg-white text-terracotta border border-terracotta/25 text-xs sm:text-sm font-semibold hover:bg-parchment transition"
+        >
+          Download HTML
+        </button>
+        <a href="#games" class="px-4 py-2 rounded-xl bg-terracotta text-parchment text-xs sm:text-sm font-semibold hover:bg-marigold transition shadow-sm">
+          Register Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Invitation Section -->
+  <section id="top" class="relative overflow-hidden py-12 sm:py-16 lg:py-20 border-b border-terracotta/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-marigold/15 text-terracotta text-xs sm:text-sm font-semibold">
+            <span>🌾</span>
+            <span>Annual Harvest Festival Invitation</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-deepwood leading-tight">
+            VETIAS <span class="text-terracotta">Pongal</span><br />
+            Celebration <span class="text-marigold">2027</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-deepwood/80 max-w-2xl leading-relaxed">
+            You are cordially invited to celebrate Thai Pongal at <strong>VETIAS</strong> with traditional pot boiling, cultural performances, classic village sports, and individual-entry gaming tournaments.
+          </p>
+
+          <!-- Key Event Details -->
+          <div id="schedule" class="grid sm:grid-cols-3 gap-3.5 pt-1">
+            <div class="bg-white rounded-2xl p-4 border border-terracotta/15 shadow-sm">
+              <div class="text-xs uppercase tracking-wider text-terracotta font-semibold">Pongal Date</div>
+              <div class="font-serif text-xl font-bold text-deepwood mt-1">Jan 15, 2027</div>
+              <div class="text-xs text-deepwood/65 mt-0.5">Thai Pongal Day</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-terracotta/15 shadow-sm">
+              <div class="text-xs uppercase tracking-wider text-terracotta font-semibold">Timing</div>
+              <div class="font-serif text-xl font-bold text-deepwood mt-1">8:30 AM – 6:00 PM</div>
+              <div class="text-xs text-deepwood/65 mt-0.5">Main Quadrangle</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-terracotta/15 shadow-sm">
+              <div class="text-xs uppercase tracking-wider text-terracotta font-semibold">Registration Window</div>
+              <div class="font-serif text-xl font-bold text-deepwood mt-1">Jan 1 – Jan 10</div>
+              <div class="text-xs text-deepwood/65 mt-0.5">Closes 11:59 PM IST</div>
+            </div>
+          </div>
+
+          <!-- Registration Window Status & Simulator -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-terracotta/20 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span id="regDot" class="w-3 h-3 rounded-full bg-marigold"></span>
+                <span id="regStatusText" class="font-semibold text-sm sm:text-base text-deepwood">Checking registration window...</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs sm:text-sm">
+                <label for="simDate" class="text-deepwood/70 font-medium">Preview Date:</label>
+                <input
+                  id="simDate"
+                  type="date"
+                  value="2027-01-05"
+                  class="px-2.5 py-1.5 rounded-lg border border-terracotta/25 bg-parchment text-deepwood text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-marigold"
+                />
+              </div>
+            </div>
+            <p id="regHelperText" class="text-xs sm:text-sm text-deepwood/70">
+              Registration opens on <strong>January 1</strong> and closes on <strong>January 10</strong>. Use the date picker above to test open vs. closed states.
+            </p>
+          </div>
+        </div>
+
+        <!-- Festive Invitation Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-gradient-to-br from-terracotta via-[#832E1B] to-deepwood text-parchment rounded-3xl p-7 sm:p-8 shadow-xl border border-marigold/30 relative overflow-hidden">
+            <!-- Pongal Sugarcane Artwork (Warm Gold & Saffron Tones) -->
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 180 180"
+              class="w-28 h-28 sm:w-32 sm:h-32 absolute -right-3 -top-3 opacity-85 pointer-events-none"
+              fill="none"
+            >
+              <g stroke="#FBBF24" stroke-width="7" stroke-linecap="round">
+                <path d="M98 175 L122 26" />
+                <path d="M126 175 L154 38" />
+                <path d="M74 175 L86 48" />
+              </g>
+              <g stroke="#FEF3C7" stroke-width="2.5">
+                <line x1="103" y1="142" x2="111" y2="143" />
+                <line x1="108" y1="108" x2="116" y2="109" />
+                <line x1="113" y1="74" x2="121" y2="75" />
+                <line x1="133" y1="145" x2="141" y2="146" />
+                <line x1="140" y1="110" x2="148" y2="111" />
+                <line x1="147" y1="75" x2="155" y2="76" />
+              </g>
+              <path d="M120 34 C104 16 84 18 76 30 C92 31 106 34 120 34 Z" fill="#F59E0B" />
+              <path d="M123 30 C136 12 156 14 166 26 C150 28 136 30 123 30 Z" fill="#FDE68A" />
+              <path d="M153 45 C140 30 124 32 117 42 C130 43 142 45 153 45 Z" fill="#F59E0B" />
+            </svg>
+            <div class="space-y-5 relative z-10">
+              <div class="flex items-center justify-between text-xs uppercase tracking-widest text-marigold font-semibold">
+                <span>Official E-Invite</span>
+                <span>VETIAS Campus</span>
+              </div>
+              <div class="border-t border-parchment/15 pt-5 space-y-3">
+                <p class="text-xs uppercase tracking-wider text-parchment/70">Hosted By</p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold">VETIAS Student Council &amp; Cultural Club</h2>
+                <p class="text-sm text-parchment/85 leading-relaxed">
+                  Celebrate prosperity, unity, and competition. Every game has an individual registration button so solo players and squads can lock their slots cleanly.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+                <div class="bg-white/10 rounded-xl p-3">
+                  <div class="text-parchment/70">Dress Code</div>
+                  <div class="font-semibold text-sm mt-0.5">Traditional / Ethnic</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-3">
+                  <div class="text-parchment/70">Entry Pass</div>
+                  <div class="font-semibold text-sm mt-0.5">Free (ID Required)</div>
+                </div>
+              </div>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a href="#games" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-marigold text-deepwood font-semibold text-sm hover:bg-turmeric transition">
+                  Browse Games
+                </a>
+                <a href="#visit-map" class="py-2.5 px-4 rounded-xl bg-white/10 text-parchment font-semibold text-sm hover:bg-white/20 transition">
+                  Visit Map
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chief Guests Section -->
+  <section id="guests" class="py-14 sm:py-16 border-b border-terracotta/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-marigold">Dignitaries</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwood mt-1">Chief Guest &amp; Principal</h2>
+        <p class="text-sm sm:text-base text-deepwood/75 mt-2">
+          Gracing the inaugural Pongal lamp lighting and prize distribution ceremony at VETIAS.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-terracotta/15 shadow-sm flex flex-col justify-center">
+          <div class="space-y-1.5">
+            <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-marigold/15 text-terracotta">Chief Guest</span>
+            <h3 class="font-serif text-2xl font-bold text-deepwood">Chairman</h3>
+            <p class="text-sm text-deepwood/75">
+              Inaugural Address • Traditional Pongal Offering • Special Felicitations
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-terracotta/15 shadow-sm flex flex-col justify-center">
+          <div class="space-y-1.5">
+            <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-turmeric/20 text-terracotta">Chief Guest</span>
+            <h3 class="font-serif text-2xl font-bold text-deepwood">Principal</h3>
+            <p class="text-sm text-deepwood/75">
+              Welcome Note • Cultural Showcase Patron • Tournament Awards
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cultural Activities Section -->
+  <section id="cultural" class="py-14 sm:py-16 border-b border-terracotta/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-marigold">Traditions</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwood mt-1">Cultural Activities</h2>
+        <p class="text-sm sm:text-base text-deepwood/75 mt-2">
+          Experience heritage performances and community showcases throughout the day.
+        </p>
+      </div>
+
+      <div id="culturalGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Gaming Arena (Individual Registration per Game) -->
+  <section id="games" class="py-14 sm:py-16 border-b border-terracotta/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-marigold">Compete &amp; Win</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwood mt-1">Gaming Arena</h2>
+          <p class="text-sm sm:text-base text-deepwood/75 mt-2">
+            Lots of traditional and esports games—each with its own individual registration button below.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="gameFilters">
+          <button data-filter="All" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta text-parchment">All</button>
+          <button data-filter="Traditional" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-deepwood border border-terracotta/20 hover:border-terracotta">Traditional</button>
+          <button data-filter="Esports" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-deepwood border border-terracotta/20 hover:border-terracotta">Esports</button>
+          <button data-filter="Fun & Reflex" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-deepwood border border-terracotta/20 hover:border-terracotta">Fun &amp; Reflex</button>
+        </div>
+      </div>
+
+      <div id="gamesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Campus Visit Map & Pass Code Section -->
+  <section id="visit-map" class="py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-marigold">Directions &amp; Check-In</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwood mt-1">VETIAS / VIT Campus Visit Map</h2>
+        <p class="text-sm sm:text-base text-deepwood/75 mt-2">
+          Use the campus visit code at the main gate security desk and follow the route guide to the Pongal Quadrangle.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-4 border border-terracotta/15 shadow-sm">
+          <div class="rounded-xl overflow-hidden border border-terracotta/10">
+            <iframe
+              title="VETIAS / VIT Campus Map"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=79.1520%2C12.9645%2C79.1665%2C12.9755&layer=mapnik&marker=12.9692%2C79.1559"
+              class="w-full h-72 sm:h-80 border-0"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-deepwood/70 px-1">
+            <span>Coordinates: 12.9692° N, 79.1559° E (VETIAS / VIT Visit Route)</span>
+            <a
+              href="https://www.openstreetmap.org/?mlat=12.9692&mlon=79.1559#map=16/12.9692/79.1559"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-terracotta font-semibold hover:underline"
+            >
+              Open Full Map ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-terracotta/15 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-terracotta">Campus Visit Code</div>
+            <div class="flex items-center justify-between gap-3 bg-parchment rounded-xl p-4 border border-terracotta/20">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-deepwood/60">Gate Pass Code</div>
+                <div id="visitCode" class="font-mono text-xl sm:text-2xl font-bold text-deepwood tracking-wider">VETIAS-PONGAL-27</div>
+              </div>
+              <button
+                type="button"
+                onclick="copyVisitCode()"
+                class="px-3.5 py-2 rounded-xl bg-terracotta text-parchment text-xs sm:text-sm font-semibold hover:bg-marigold transition shrink-0"
+              >
+                Copy Code
+              </button>
+            </div>
+            <p id="copyFeedback" class="text-xs text-terracotta font-medium min-h-[1.25rem]"></p>
+
+            <ul class="space-y-2.5 text-sm text-deepwood/80">
+              <li class="flex items-start gap-2">
+                <span class="text-marigold font-bold">1.</span>
+                <span>Enter via Main Gate and present your College ID + Visit Code.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-marigold font-bold">2.</span>
+                <span>Visitor parking is available near North Block &amp; Auditorium Lawn.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-marigold font-bold">3.</span>
+                <span>Gaming check-in desk opens at 8:15 AM beside the Stage.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-terracotta/10 text-xs text-deepwood/65">
+            Helpdesk: <span class="font-semibold text-deepwood">events@vetias.edu.in</span> • +91 416 220 2027
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-deepwood text-parchment/80 py-6 px-4 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>Full Stack — Build a Simple Web Page • VETIAS Pongal Celebration</span>
+      <span class="text-parchment/60">Registration Window: Jan 1 – Jan 10</span>
+    </div>
+  </footer>
+
+  <!-- Individual Registration Modal -->
+  <div id="regModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-deepwood/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-parchment text-deepwood rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-terracotta/20 animate-pop relative">
+      <button
+        type="button"
+        onclick="closeModal()"
+        aria-label="Close registration modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white text-deepwood hover:bg-terracotta hover:text-parchment transition flex items-center justify-center font-bold"
+      >
+        ✕
+      </button>
+
+      <div id="formView">
+        <span id="modalCategory" class="text-xs font-bold uppercase tracking-wider text-marigold">Event Registration</span>
+        <h3 id="modalTitle" class="font-serif text-2xl font-bold text-deepwood mt-1">Register</h3>
+        <p id="modalClosedWarning" class="hidden mt-3 text-xs sm:text-sm bg-red-50 text-red-700 border border-red-200 rounded-xl p-3">
+          Registration is currently closed for the selected preview date (open only Jan 1 – Jan 10).
+        </p>
+
+        <form id="registrationForm" class="mt-5 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-deepwood/75 mb-1">Full Name</label>
+            <input id="studentName" type="text" required placeholder="e.g., Karthik Sundaram" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta/20 text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-deepwood/75 mb-1">Register No.</label>
+              <input id="regNumber" type="text" required placeholder="24VIT1042" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta/20 text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-deepwood/75 mb-1">Department</label>
+              <input id="deptName" type="text" required placeholder="CSE / ECE" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta/20 text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-deepwood/75 mb-1">Team / Squad Name (Optional)</label>
+            <input id="teamName" type="text" placeholder="Solo Entry or Squad Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta/20 text-sm focus:outline-none focus:ring-2 focus:ring-marigold" />
+          </div>
+          <button
+            id="submitRegBtn"
+            type="submit"
+            class="w-full py-3 rounded-xl bg-terracotta text-parchment font-semibold text-sm hover:bg-marigold transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Confirm Registration
+          </button>
+        </form>
+      </div>
+
+      <div id="receiptView" class="hidden text-center space-y-4 py-2">
+        <div class="w-14 h-14 rounded-2xl bg-marigold/15 text-terracotta mx-auto flex items-center justify-center text-2xl font-bold">✓</div>
+        <h3 class="font-serif text-2xl font-bold text-deepwood">Registration Confirmed</h3>
+        <p id="receiptSummary" class="text-sm text-deepwood/80 leading-relaxed"></p>
+        <div id="receiptPassId" class="font-mono text-sm font-bold bg-white border border-terracotta/20 rounded-xl py-2.5 px-4 inline-block text-terracotta"></div>
+        <div>
+          <button type="button" onclick="closeModal()" class="mt-2 px-6 py-2.5 rounded-xl bg-deepwood text-parchment text-sm font-semibold hover:bg-terracotta transition">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const culturalEvents = [
+      { title: 'Pongal Pot Boiling', time: '9:00 AM', desc: 'Traditional clay-pot harvest ceremony with sugarcane and turmeric.' },
+      { title: 'Kolam Competition', time: '8:30 AM', desc: 'Eco-friendly rice flour and marigold petal designs at the entrance.' },
+      { title: 'Folk & Kummi Dance', time: '11:30 AM', desc: 'Energetic student troupes performing classical and village rhythms.' },
+      { title: 'Uriyadi', time: '1:30 PM', desc: 'Blindfolded pot-breaking challenge cheering on crowd spirit.' },
+      { title: 'Silambam Showcase', time: '2:45 PM', desc: 'Live martial arts staff exhibition by the VETIAS heritage club.' },
+      { title: 'Villupattu & Music', time: '4:00 PM', desc: 'Storytelling ballads and festive percussion before prize awards.' },
+    ];
+
+    const gamesList = [
+      { name: 'BGMI Squad Showdown', category: 'Esports', mode: '4 Players / Squad', slot: '10:30 AM', desc: 'Custom Erangel lobby with point-system finals.' },
+      { name: 'Valorant Spike Rush', category: 'Esports', mode: '5v5 Bracket', slot: '12:00 PM', desc: 'Fast-paced lab arena matches with live casting.' },
+      { name: 'EA FC / FIFA Knockout', category: 'Esports', mode: '1v1 Solo', slot: '1:30 PM', desc: 'Controller bracket for solo football tacticians.' },
+      { name: 'Tug of War (Vadam Vazhi)', category: 'Traditional', mode: '8 per Side', slot: '11:00 AM', desc: 'Classic Pongal strength showdown on the lawn.' },
+      { name: 'Kho-Kho Sprint', category: 'Traditional', mode: 'Team Entry', slot: '2:30 PM', desc: 'High-speed tag strategy under referee panels.' },
+      { name: 'Lemon & Spoon Dash', category: 'Fun & Reflex', mode: 'Solo Entry', slot: '3:15 PM', desc: 'Steady-hand sprint open to all departments.' },
+      { name: 'Musical Chairs', category: 'Fun & Reflex', mode: 'Solo Entry', slot: '3:45 PM', desc: 'Crowd-favorite elimination round with festive tracks.' },
+      { name: 'Carrom Doubles', category: 'Fun & Reflex', mode: 'Pairs Entry', slot: '1:00 PM', desc: 'Precision board tournament in Student Lounge.' },
+      { name: 'Chess Blitz (3+2)', category: 'Esports', mode: '1v1 Solo', slot: '2:00 PM', desc: 'Rapid clock rounds for strategic thinkers.' },
+    ];
+
+    let activeFilter = 'All';
+    let selectedEvent = { title: '', category: '' };
+
+    function isRegistrationOpen(dateStr) {
+      if (!dateStr) return false;
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return false;
+      const month = parts[1];
+      const day = parts[2];
+      return month === 1 && day >= 1 && day <= 10;
+    }
+
+    function updateRegistrationBanner() {
+      const dateInput = document.getElementById('simDate');
+      const open = isRegistrationOpen(dateInput.value);
+      const dot = document.getElementById('regDot');
+      const statusText = document.getElementById('regStatusText');
+      const helper = document.getElementById('regHelperText');
+
+      if (open) {
+        dot.className = 'w-3 h-3 rounded-full bg-marigold';
+        statusText.textContent = `Registration OPEN (Previewing ${dateInput.value})`;
+        helper.innerHTML = 'Forms are accepting entries within the <strong>Jan 1 – Jan 10</strong> window.';
+      } else {
+        dot.className = 'w-3 h-3 rounded-full bg-terracotta/50';
+        statusText.textContent = `Registration CLOSED (Previewing ${dateInput.value})`;
+        helper.innerHTML = 'Outside the <strong>Jan 1 – Jan 10</strong> window. Pick a date between Jan 1 and Jan 10 to test open registration.';
+      }
+    }
+
+    function renderCultural() {
+      const grid = document.getElementById('culturalGrid');
+      grid.innerHTML = culturalEvents.map(ev => `
+        <div class="bg-white rounded-2xl p-6 border border-terracotta/15 shadow-sm flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-terracotta uppercase tracking-wider">${ev.time}</div>
+            <h3 class="font-serif text-xl font-bold text-deepwood">${ev.title}</h3>
+            <p class="text-sm text-deepwood/75 leading-relaxed">${ev.desc}</p>
+          </div>
+          <button onclick="openModal('${ev.title}', 'Cultural')" class="mt-5 w-full py-2.5 rounded-xl bg-parchment text-terracotta font-semibold text-sm border border-terracotta/25 hover:bg-terracotta hover:text-parchment transition">
+            Register for ${ev.title}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderGames() {
+      const grid = document.getElementById('gamesGrid');
+      const filtered = activeFilter === 'All' ? gamesList : gamesList.filter(g => g.category === activeFilter);
+      grid.innerHTML = filtered.map(game => `
+        <div class="bg-white rounded-2xl p-6 border border-terracotta/15 shadow-sm flex flex-col justify-between hover:border-marigold/60 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-marigold/15 text-terracotta">${game.category}</span>
+              <span class="text-xs text-deepwood/65 font-medium">${game.slot}</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-deepwood">${game.name}</h3>
+            <p class="text-sm text-deepwood/75 leading-relaxed">${game.desc}</p>
+            <div class="text-xs text-deepwood/60 pt-1">Format: <span class="font-semibold text-deepwood">${game.mode}</span></div>
+          </div>
+          <button onclick="openModal('${game.name}', '${game.category} Game')" class="mt-5 w-full py-2.5 rounded-xl bg-terracotta text-parchment font-semibold text-sm hover:bg-marigold transition">
+            Register — ${game.name}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openModal(title, category) {
+      selectedEvent = { title, category };
+      const open = isRegistrationOpen(document.getElementById('simDate').value);
+      document.getElementById('modalCategory').textContent = category;
+      document.getElementById('modalTitle').textContent = `Register: ${title}`;
+      document.getElementById('modalClosedWarning').classList.toggle('hidden', open);
+      document.getElementById('submitRegBtn').disabled = !open;
+      document.getElementById('formView').classList.remove('hidden');
+      document.getElementById('receiptView').classList.add('hidden');
+      document.getElementById('registrationForm').reset();
+
+      const modal = document.getElementById('regModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('regModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyVisitCode() {
+      const code = document.getElementById('visitCode').textContent.trim();
+      const feedback = document.getElementById('copyFeedback');
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = code;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        feedback.textContent = `Copied "${code}" to clipboard.`;
+      } catch (err) {
+        feedback.textContent = `Use code: ${code}`;
+      }
+    }
+
+    function downloadHtmlFile() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'index.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('simDate').addEventListener('change', updateRegistrationBanner);
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          const active = b.dataset.filter === activeFilter;
+          b.className = active
+            ? 'filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta text-parchment'
+            : 'filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-deepwood border border-terracotta/20 hover:border-terracotta';
+        });
+        renderGames();
+      });
+    });
+
+    document.getElementById('registrationForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!isRegistrationOpen(document.getElementById('simDate').value)) return;
+
+      const name = document.getElementById('studentName').value.trim();
+      const regNo = document.getElementById('regNumber').value.trim();
+      const dept = document.getElementById('deptName').value.trim();
+      const team = document.getElementById('teamName').value.trim() || 'Solo Entry';
+      const passId = 'VETIAS-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('receiptSummary').innerHTML =
+        `<strong>${name}</strong> (${regNo}, ${dept}) is registered for <strong>${selectedEvent.title}</strong> under <em>${team}</em>.`;
+      document.getElementById('receiptPassId').textContent = `Pass ID: ${passId}`;
+      document.getElementById('formView').classList.add('hidden');
+      document.getElementById('receiptView').classList.remove('hidden');
+    });
+
+    document.getElementById('regModal').addEventListener('click', (e) => {
+      if (e.target.id === 'regModal') closeModal();
+    });
+
+    updateRegistrationBanner();
+    renderCultural();
+    renderGames();
+  </script>
+</body>
+</html>
